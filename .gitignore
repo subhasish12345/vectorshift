@@ -1,0 +1,31 @@
+*.zip
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+*.local
+dist/
+build/
+coverage/
+.next/
+out/
+.vercel
+.turbo
+.idea/
+.vscode/
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+# Frontend assets
+frontend/.git/
+frontend/node_modules/
+# Large specific file
+"Project by Subhasish.zip"
+"awesome-n8n-templates-main.zip"
+backend/.secret_key
+backend/vectorshift.db
+*.db
+*.sqlite

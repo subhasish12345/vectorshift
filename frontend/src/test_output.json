@@ -1,0 +1,221 @@
+{
+  "nodes": [
+    {
+      "id": "gmail-1",
+      "type": "gmail",
+      "position": {
+        "x": -680,
+        "y": 904
+      },
+      "data": {
+        "label": "Email Trigger (IMAP)",
+        "Operation": "read",
+        "MaxEmails": 5
+      }
+    },
+    {
+      "id": "text-1",
+      "type": "text",
+      "position": {
+        "x": -524,
+        "y": 904
+      },
+      "data": {
+        "label": "Markdown",
+        "Text": "Markdown"
+      }
+    },
+    {
+      "id": "text-2",
+      "type": "text",
+      "position": {
+        "x": 652,
+        "y": 892
+      },
+      "data": {
+        "label": "Send Email",
+        "Text": "Send Email"
+      }
+    },
+    {
+      "id": "text-3",
+      "type": "text",
+      "position": {
+        "x": -368,
+        "y": 904
+      },
+      "data": {
+        "label": "Email Summarization Chain",
+        "Text": "Email Summarization Chain"
+      }
+    },
+    {
+      "id": "llm-1",
+      "type": "llm",
+      "position": {
+        "x": -104,
+        "y": 904
+      },
+      "data": {
+        "label": "Write email",
+        "SystemPrompt": "You are an expert at answering emails. You need to answer them professionally based on the information you have. This is a business email. Be concise and never exceed 100 words. Only the body of the email, not create the subject",
+        "Prompt": "=Write the text to reply to the following email:\n\n{{ $json.response.text }}",
+        "Model": "gpt-3.5-turbo",
+        "Provider": "openai"
+      }
+    },
+    {
+      "id": "llm-2",
+      "type": "llm",
+      "position": {
+        "x": -140,
+        "y": 1036
+      },
+      "data": {
+        "label": "OpenAI",
+        "SystemPrompt": "You are a helpful assistant.",
+        "Prompt": "{{input}}",
+        "Model": "gpt-3.5-turbo",
+        "Provider": "openai"
+      }
+    },
+    {
+      "id": "text-4",
+      "type": "text",
+      "position": {
+        "x": 328,
+        "y": 904
+      },
+      "data": {
+        "label": "Approve Email",
+        "Text": "Approve Email"
+      }
+    },
+    {
+      "id": "llm-3",
+      "type": "llm",
+      "position": {
+        "x": -392,
+        "y": 1036
+      },
+      "data": {
+        "label": "OpenAI Chat Model",
+        "SystemPrompt": "You are a helpful assistant.",
+        "Prompt": "{{input}}",
+        "Model": "gpt-3.5-turbo",
+        "Provider": "openai"
+      }
+    },
+    {
+      "id": "transform-1",
+      "type": "transform",
+      "position": {
+        "x": 160,
+        "y": 904
+      },
+      "data": {
+        "label": "Set Email text",
+        "Type": "Uppercase"
+      }
+    },
+    {
+      "id": "filter-1",
+      "type": "filter",
+      "position": {
+        "x": 508,
+        "y": 904
+      },
+      "data": {
+        "label": "Approved?",
+        "Condition": "Contains",
+        "CompareTo": ""
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "text-1",
+      "target": "text-3",
+      "sourceHandle": "output",
+      "targetHandle": "in",
+      "type": "custom",
+      "animated": true,
+      "style": {
+        "stroke": "#00ff88"
+      }
+    },
+    {
+      "id": "e2",
+      "source": "filter-1",
+      "target": "text-2",
+      "sourceHandle": "true",
+      "targetHandle": "in",
+      "type": "custom",
+      "animated": true,
+      "style": {
+        "stroke": "#00ff88"
+      }
+    },
+    {
+      "id": "e3",
+      "source": "llm-1",
+      "target": "transform-1",
+      "sourceHandle": "response",
+      "targetHandle": "input",
+      "type": "custom",
+      "animated": true,
+      "style": {
+        "stroke": "#00ff88"
+      }
+    },
+    {
+      "id": "e4",
+      "source": "text-4",
+      "target": "filter-1",
+      "sourceHandle": "output",
+      "targetHandle": "input",
+      "type": "custom",
+      "animated": true,
+      "style": {
+        "stroke": "#00ff88"
+      }
+    },
+    {
+      "id": "e5",
+      "source": "transform-1",
+      "target": "text-4",
+      "sourceHandle": "output",
+      "targetHandle": "in",
+      "type": "custom",
+      "animated": true,
+      "style": {
+        "stroke": "#00ff88"
+      }
+    },
+    {
+      "id": "e6",
+      "source": "gmail-1",
+      "target": "text-1",
+      "sourceHandle": "result",
+      "targetHandle": "in",
+      "type": "custom",
+      "animated": true,
+      "style": {
+        "stroke": "#00ff88"
+      }
+    },
+    {
+      "id": "e7",
+      "source": "text-3",
+      "target": "llm-1",
+      "sourceHandle": "output",
+      "targetHandle": "prompt",
+      "type": "custom",
+      "animated": true,
+      "style": {
+        "stroke": "#00ff88"
+      }
+    }
+  ]
+}
